@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Para a minha formiguinha </title>
+    <!-- Carrega o Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Cormorant Garamond para o título e Roboto para o resto */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Estilos de fundo dark e roxo com efeito de névoa/sombra */
+        body {
+            background-color: #1a001a; /* Roxo escuro quase preto */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(77, 0, 77, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 85% 50%, rgba(77, 0, 77, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(46, 0, 46, 0.6) 0%, transparent 50%),
+                linear-gradient(to bottom, rgba(26, 0, 26, 0.8), #1a001a);
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            color: #e0b0ff; /* Texto roxo claro */
+            position: relative;
+        }
+
+        /* Efeito de névoa sutil */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Estilos para o contêiner principal */
+        #content-container {
+            position: relative;
+            z-index: 1; /* Acima da névoa */
+            background-color: rgba(30, 0, 30, 0.85); /* Fundo roxo escuro semi-transparente */
+            border: 2px solid #5d005d; /* Borda roxa escura */
+            box-shadow: 0 0 40px rgba(128, 0, 128, 0.7); /* Sombra roxa brilhante */
+            animation: pulse-shadow 4s infinite ease-in-out;
+        }
+
+        @keyframes pulse-shadow {
+            0% { box-shadow: 0 0 40px rgba(128, 0, 128, 0.7); }
+            50% { box-shadow: 0 0 60px rgba(255, 0, 255, 0.9); }
+            100% { box-shadow: 0 0 40px rgba(128, 0, 128, 0.7); }
+        }
+
+        /* Estilo para a contagem regressiva */
+        .countdown-segment {
+            background-color: rgba(60, 0, 60, 0.7); /* Fundo dos segmentos mais escuro */
+            border: 1px solid #7d007d;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 15px rgba(128, 0, 128, 0.4);
+        }
+        .countdown-segment:hover {
+            transform: translateY(-5px) scale(1.05);
+            background-color: rgba(90, 0, 90, 0.9);
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.6);
+        }
+
+        /* NOVO ESTILO: Título com fonte Cormorant Garamond (Mais Elegante) */
+        .elegant-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700; /* Negrito */
+            text-shadow: 0 0 15px #e0b0ff, 0 0 5px rgba(0,0,0,0.8); /* Brilho suave */
+            color: #f0c0ff; /* Roxo bem claro para elegância */
+            letter-spacing: 0.2rem;
+        }
+        
+        /* Mensagem especial */
+        .special-message-box {
+            background-color: rgba(45, 0, 45, 0.7);
+            border: 2px dashed #a020f0; /* Borda tracejada roxa escura */
+            box-shadow: inset 0 0 10px rgba(160, 32, 240, 0.5), 0 0 20px rgba(160, 32, 240, 0.3);
+            color: #f0c0ff; /* Texto mais claro para destaque */
+        }
+        .special-message-box .heart-emoji {
+            font-size: 3.5rem; /* Ajuste o tamanho do emoji do coração */
+            color: #a020f0; /* Cor do coração */
+            animation: heart-beat 1.5s infinite ease-in-out;
+        }
+
+        @keyframes heart-beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* Caixa para a nova poesia */
+        .poetry-box {
+             box-shadow: 0 0 20px rgba(128, 0, 128, 0.5);
+        }
+
+        /* NOVO: Estilo para a caixa de cantadas (Toque de Vermelho/Sombrio) */
+        #flirty-box {
+            border-color: #8b0000; /* Dark Red */
+            box-shadow: 0 0 30px rgba(139, 0, 0, 0.7);
+        }
+        #flirty-box .heart-human-emoji { /* Estilo para o emoji de coração humano nas cantadas */
+            font-size: 1.8rem; /* Ajuste o tamanho para ficar bom com o texto */
+            color: #b22222; /* Um vermelho mais sangue */
+            vertical-align: middle;
+        }
+
+        /* Estilo para a foto de vocês */
+        .couple-photo {
+            border: 3px solid #5d005d; /* Borda roxa escura */
+            box-shadow: 0 0 20px rgba(128, 0, 128, 0.6); /* Sombra roxa */
+            margin-bottom: 2rem; /* Espaçamento após a foto */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="content-container" class="w-full max-w-4xl p-6 sm:p-10 rounded-3xl shadow-2xl text-center transition-opacity duration-1000">
+        
+        <!-- Título com a nova fonte elegante --><h1 class="elegant-title text-5xl sm:text-7xl mb-4 tracking-wider">
+            NOSSO LAÇO OBSCURO
+        </h1>
+        <p class="text-xl sm:text-2xl text-purple-300 mb-6 font-light italic">
+            Até que o tempo nos una no dia 20/11/2025...
+        </p>
+
+        <!-- NOVO: Foto do Casal --><div class="mb-8">
+            <img src="ssss.png" alt="Nós dois, meu amor." class="couple-photo w-48 h-48 sm:w-64 sm:h-64 rounded-full object-cover mx-auto">
+        </div>
+
+        <!-- Bloco de Poesia --><div class="poetry-box bg-purple-900 bg-opacity-30 p-6 sm:p-8 rounded-xl border border-dashed border-purple-600 mb-8 shadow-xl">
+            <p class="text-lg sm:text-xl font-light italic text-purple-200 leading-relaxed whitespace-pre-line">
+Amor, eu sei que eu fico besta
+Quando eu tô perto de você
+Eu uso o tabuleiro só pra saber
+Se essa noite vou ficar com você
+E numa noite escura
+O céu todo preto
+O mundo ardendo em luxúria
+Raiva e medo
+Todos buscando uma cura
+Pro desespero
+É o nosso conceito
+De um encontro perfeito
+            </p>
+        </div>
+        <!-- FIM: Bloco de Poesia --><!-- Contagem Regressiva --><div id="countdown-timer" class="flex flex-wrap justify-center gap-4 sm:gap-8 mb-8">
+            <!-- Os segmentos da contagem serão preenchidos pelo JavaScript --></div>
+
+        <!-- Seção de Cantadas 18+ Temáticas (Demon Slayer / Horror) --><div id="flirty-box" class="bg-gray-900 bg-opacity-70 p-6 rounded-2xl border-2 shadow-2xl shadow-red-900/50">
+            <h2 class="text-3xl font-bold mb-4 text-red-400 elegant-title tracking-widest">
+                NOSSOS RITUAIS SECRETOS <span class="heart-human-emoji" role="img" aria-label="Coração humano">🫀</span>
+            </h2>
+            <div class="text-left space-y-4">
+                <p class="text-purple-300 text-lg sm:text-xl font-medium">
+                    <span class="text-red-600 mr-2">🩸</span> Horror
+                    <br>Seu toque é a única maldição que eu faço questão de receber. Venha sempre me possuir com seu corpinho..
+                </p>
+                <div class="w-full h-px bg-red-900/50"></div>
+                <p class="text-purple-300 text-lg sm:text-xl font-medium">
+                    <span class="text-red-600 mr-2">🗡️</span> Demon Slayer
+                    <br>Você é a única Respiração que me tira o fôlego. Me mostre o Quinto Estilo...
+                </p>
+                <div class="w-full h-px bg-red-900/50"></div>
+                <p class="text-purple-300 text-lg sm:text-xl font-medium">
+                    <span class="text-red-600 mr-2">🖤</span> Haha!
+                    <br>Eu sou o seu brinquedo amaldiçoado, pronto para obedecer seus desejos mais sombrios. Deixe-me entrar.
+                </p>
+            </div>
+            <p class="mt-6 text-red-300 font-semibold text-right">
+                — Seu Malvado Favorito.
+            </p>
+        </div>
+        <!-- FIM: Seção de Cantadas --><!-- Rodapé (Opcional) --><p class="mt-8 text-sm text-gray-600">
+            Um pacto de amor, selado com bits e bytes.
+        </p>
+    </div>
+
+    <script>
+        // 1. Definição da Data Alvo (20 de Novembro de 2025, 00:00:00)
+        const targetDate = new Date("November 20, 2025 00:00:00").getTime();
+        const countdownTimer = document.getElementById('countdown-timer');
+        const contentContainer = document.getElementById('content-container');
+
+        // Função principal do contador
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            // Se a contagem já terminou
+            if (distance < 0) {
+                clearInterval(interval);
+                countdownTimer.innerHTML = `
+                    <div class="text-3xl sm:text-5xl font-bold text-purple-500 text-shadow-lg">
+                        <span class="heart-human-emoji" role="img" aria-label="Coração humano">🫀</span> NOSSO RITUAL ESTÁ COMPLETO! <span class="heart-human-emoji" role="img" aria-label="Coração humano">🫀</span>
+                    </div>
+                `;
+                return;
+            }
+
+            // Cálculo do tempo em dias, horas, minutos e segundos
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Geração do HTML para os segmentos da contagem
+            const segments = [
+                { value: days, label: 'Noites' }, /* Mudei para Noites! */
+                { value: hours, label: 'Horas' },
+                { value: minutes, label: 'Sussurros' }, /* Mudei para Sussurros! */
+                { value: seconds, label: 'Bates' } /* Mudei para Bates (de coração)! */
+            ];
+
+            countdownTimer.innerHTML = segments.map(segment => `
+                <div class="countdown-segment flex flex-col items-center p-4 sm:p-6 rounded-xl w-28 sm:w-36">
+                    <span class="text-3xl sm:text-5xl font-extrabold text-purple-200">${String(segment.value).padStart(2, '0')}</span>
+                    <span class="text-xs sm:text-sm font-semibold mt-1 text-purple-400 uppercase">${segment.label}</span>
+                </div>
+            `).join('');
+        }
+
+        // Chama a função imediatamente para evitar o "flicker" de 00:00:00
+        updateCountdown();
+
+        // Atualiza o contador a cada 1 segundo (1000 milissegundos)
+        const interval = setInterval(updateCountdown, 1000);
+
+        // Adiciona um efeito de carregamento suave
+        window.onload = () => {
+             contentContainer.classList.add('opacity-100');
+             contentContainer.classList.remove('opacity-0');
+        };
+
+        // Estilo inicial para a animação de carregamento
+        contentContainer.classList.add('opacity-0', 'transition-opacity', 'duration-1000');
+    </script>
+</body>
+</html>
